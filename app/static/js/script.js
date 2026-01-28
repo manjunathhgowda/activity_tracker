@@ -1,0 +1,1 @@
+console.log("Activity Tracker Javascript Loaded")

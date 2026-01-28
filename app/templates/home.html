@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Manage Your Tasks Efficiently</h1>
+    <p>Simple and powerful activity tracker</p>
+    <div class="hero-actions">
+        <a href="{{ url_for('auth.login') }}" class="btn">Login</a>
+        <a href="{{ url_for('auth.register') }}" class="btn btn-outline">Register</a>
+    </div>
+</section>
+{% endblock %}

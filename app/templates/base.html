@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{% block title %}{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">Activity Tracker</div>
+        <nav>
+            {% if request.endpoint != 'tasks.tasks' %}
+                <a href="{{ url_for('auth.home') }}">Home</a>
+            {% endif %}
+            {% if request.endpoint == 'tasks.tasks' %}
+                <a href="{{ url_for('auth.logout') }}" onclick="return confirmLogout();">Logout</a>
+            {% endif %}
+        </nav>
+    </div>
+</header>
+
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+</main>
+
+<footer>
+    <p>© Activity Tracker</p>
+</footer>
+<script>
+function confirmLogout() {
+    return confirm("Are you sure you want to logout?");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<h2>Your Tasks</h2>
+
+<form class="task-form" method="POST" action="{{ url_for('tasks.add') }}">
+    <input name="title" placeholder="Enter task name" required>
+    <button class="btn">Add Task</button>
+</form>
+
+{% if tasks %}
+<div class="table-card">
+<table>
+<tr>
+    <th>ID</th>
+    <th>Task</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+    <td>{{ loop.index }}</td>
+    <td>{{ task.title }}</td>
+    <td class="status {{ task.status }}">{{ task.status }}</td>
+    <td>
+        <a class="btn btn-update"
+           href="{{ url_for('tasks.update', id=task.id) }}">Update Status</a>
+
+        <a class="btn btn-delete"
+           href="{{ url_for('tasks.delete', id=task.id) }}"
+           onclick="return confirm('Are you sure you want to delete this task?');">
+           Delete Task
+        </a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% else %}
+<p>No tasks yet. Add one above.</p>
+{% endif %}
+{% endblock %}
