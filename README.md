@@ -15,26 +15,6 @@ This project is suitable for beginners learning **Flask, Python, and basic backe
 
 ---
 
-## 🗂 Project Structure
-```
-activity_tracker/
-│
-├── app/                # Application package
-│   ├── __init__.py
-│   ├── routes.py
-│   ├── models.py
-│   └── templates/
-│
-├── instance/           # Instance-specific files (DB, configs)
-│
-├── requirements.txt    # Python dependencies
-├── run.py              # Application entry point
-├── .gitignore
-└── README.md
-```
-
----
-
 ## 🛠 Technologies Used
 - Python 3
 - Flask
